@@ -765,6 +765,7 @@
       <div class="spot-row">
         <h3 class="spot-name">Season Breakdown</h3>
         <p class="spot-meta">Tree starter: ${state.starterTree ? "3 Stars" : "0 Stars"}</p>
+        <p class="spot-meta">Evee winter-ready starter: ${state.starterEvee ? "1 Star" : "0 Stars"}</p>
         <p class="spot-meta">Movies watched: ${state.watchedMovies.length} (${state.watchedMovies.length} Stars)</p>
         <p class="spot-meta">Spots &amp; outings completed: ${state.completedIds.length}</p>
         <p class="spot-meta">Snowman's Gilded Top Hat: ${state.snowmanHat ? "Found! (+3 Stars)" : "Still hidden in the village..."}</p>
