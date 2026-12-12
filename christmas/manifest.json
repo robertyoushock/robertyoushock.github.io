@@ -1,0 +1,15 @@
+{
+  "name": "12 Days to Best Christmas",
+  "short_name": "Best Christmas",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#12231b",
+  "theme_color": "#12231b",
+  "icons": [
+    {
+      "src": "assets/img/family-portrait.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}
