@@ -610,9 +610,17 @@ button {
 .theater-marquee {
   position: absolute;
   left: 32.8%;
-  top: 25.3%;
+  top: 26.2%;
   transform: translate(-50%, -50%) rotate(-21.5deg);
   z-index: 16;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  pointer-events: auto;
+}
+
+.marquee-clock {
   padding: 1px 5px;
   border-radius: 2px;
   background: #fff6dc;
@@ -625,7 +633,20 @@ button {
   line-height: 1.05;
   white-space: nowrap;
   box-shadow: 0 1px 3px rgba(18, 35, 27, 0.3);
-  pointer-events: auto;
+}
+
+.marquee-sub {
+  padding: 1px 6px;
+  border-radius: 2px;
+  background: #4e151a;
+  border: 1px solid var(--gold);
+  color: #fff6dc;
+  font-family: var(--font-display);
+  font-size: 0.69rem;
+  font-weight: 700;
+  line-height: 1.1;
+  white-space: nowrap;
+  box-shadow: 0 2px 4px rgba(18, 35, 27, 0.38);
 }
 
 /* ---------------- ANIMATED VILLAGE LIFE & CREW ---------------- */

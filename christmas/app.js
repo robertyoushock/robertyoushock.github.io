@@ -119,9 +119,11 @@
     if (now > target) target = new Date(now.getFullYear() + 1, 11, 25, 0, 0, 0);
     const diffMs = target - now;
     const days = Math.floor(diffMs / (1000 * 60 * 60 * 24));
-    const hours = Math.floor((diffMs / (1000 * 60 * 60)) % 24);
-    if (days === 0 && hours === 0) return "Christmas Day";
-    return `${days}d ${hours}h`;
+    const hours = String(Math.floor((diffMs / (1000 * 60 * 60)) % 24)).padStart(2, "0");
+    const mins = String(Math.floor((diffMs / (1000 * 60)) % 60)).padStart(2, "0");
+    const secs = String(Math.floor((diffMs / 1000) % 60)).padStart(2, "0");
+    if (days === 0 && hours === "00" && mins === "00") return "Christmas Day";
+    return `${days}d ${hours}:${mins}:${secs}`;
   }
 
   function updateTheaterMarquee() {
@@ -906,7 +908,7 @@
   initTopHatDrag();
   initVillagers();
   initCrewWander();
-  setInterval(updateTheaterMarquee, 60000);
+  setInterval(updateTheaterMarquee, 1000);
   if (!state.unlocked) {
     showScreen("gate");
   } else if (!state.onboarded) {

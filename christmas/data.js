@@ -76,8 +76,8 @@ window.CHRISTMAS_DATA = {
     },
     {
       id: "movies",
-      label: "Grand Bijou",
-      menuTitle: "The Grand Bijou Theater",
+      label: "The Velvet Reel",
+      menuTitle: "The Velvet Reel",
       menuSubtitle: "40 holiday films sorted by streaming marquee",
       menuType: "movies",
       shapePath: "M 6 29.5 L 6 17.5 L 15 14 L 22 13 L 26 15.2 L 32 13.2 L 37.5 14.8 L 43 15.8 L 42.5 27.5 L 18 32.8 Z"
