@@ -9,6 +9,7 @@
     onboarded: false,
     starterTree: false,
     starterRoses: false,
+    starterEvee: false,
     snowmanHat: false,
     watchedMovies: [],
     completedIds: [],
@@ -16,6 +17,7 @@
   };
 
   let state = loadState();
+  let onboardMovieService = "Netflix";
   let activeMenu = {
     type: "all",
     title: "Village Directory",
@@ -41,6 +43,9 @@
 
   const onboardTree = document.getElementById("onboard-tree");
   const onboardRoses = document.getElementById("onboard-roses");
+  const onboardEvee = document.getElementById("onboard-evee");
+  const onboardLiveTally = document.getElementById("onboard-live-tally");
+  const onboardServiceTabs = document.getElementById("onboard-service-tabs");
   const onboardMoviesGrid = document.getElementById("onboard-movies-grid");
   const onboardMovieInput = document.getElementById("onboard-movie-input");
   const onboardMovieAdd = document.getElementById("onboard-movie-add");
@@ -103,6 +108,7 @@
   function getTotalStars() {
     let stars = 0;
     if (state.starterTree) stars += 3;
+    if (state.starterEvee) stars += 1;
     if (state.snowmanHat) stars += 3;
     stars += state.watchedMovies.length;
     const allItems = getAllItems();
@@ -174,12 +180,29 @@
     gateFeedback.textContent = "Hint: Run for the _____ (our go-to holiday spot).";
   });
 
-  // ---------------- ONBOARDING ----------------
+  // ---------------- WHIMSICAL ONBOARDING ----------------
   function renderOnboarding() {
     onboardTree.setAttribute("aria-pressed", String(state.starterTree));
     onboardRoses.setAttribute("aria-pressed", String(state.starterRoses));
+    onboardEvee.setAttribute("aria-pressed", String(state.starterEvee));
 
-    const moviePool = getAllMovies();
+    const services = ["Netflix", "HBO Max", "Disney+", "Prime Video", "All"];
+    onboardServiceTabs.innerHTML = "";
+    services.forEach((svc) => {
+      const pill = document.createElement("button");
+      pill.type = "button";
+      pill.className = `filter-pill ${onboardMovieService === svc ? "active" : ""}`;
+      pill.textContent = svc;
+      pill.addEventListener("click", () => {
+        onboardMovieService = svc;
+        renderOnboarding();
+      });
+      onboardServiceTabs.appendChild(pill);
+    });
+
+    const moviePool = getAllMovies().filter(
+      (m) => onboardMovieService === "All" || m.service === onboardMovieService || m.service === "Custom"
+    );
     onboardMoviesGrid.innerHTML = "";
     moviePool.forEach((movie) => {
       const btn = document.createElement("button");
@@ -203,8 +226,10 @@
     const previewStars =
       (state.starterTree ? 3 : 0) +
       (state.starterRoses ? 2 : 0) +
+      (state.starterEvee ? 1 : 0) +
       state.watchedMovies.length;
-    onboardFinishLabel.textContent = `Enter Village (+${previewStars} Stars)`;
+    onboardLiveTally.textContent = `${previewStars} ${previewStars === 1 ? "Star" : "Stars"}`;
+    onboardFinishLabel.textContent = `Step Into the Village (+${previewStars} Stars)`;
   }
 
   onboardTree.addEventListener("click", () => {
@@ -215,6 +240,12 @@
 
   onboardRoses.addEventListener("click", () => {
     state.starterRoses = !state.starterRoses;
+    saveState();
+    renderOnboarding();
+  });
+
+  onboardEvee.addEventListener("click", () => {
+    state.starterEvee = !state.starterEvee;
     saveState();
     renderOnboarding();
   });

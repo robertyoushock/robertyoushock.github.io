@@ -313,35 +313,88 @@ button {
   padding: 4px 0;
 }
 
-/* ---------------- SCREEN 2: ONBOARDING ---------------- */
+/* ---------------- SCREEN 2: WHIMSICAL ONBOARDING ---------------- */
 .onboard-screen {
   background: var(--linen);
   color: var(--ink);
-  padding: max(20px, env(safe-area-inset-top)) 20px max(28px, env(safe-area-inset-bottom));
-  gap: 20px;
+  padding: max(16px, env(safe-area-inset-top)) 18px max(24px, env(safe-area-inset-bottom));
+  gap: 18px;
 }
 
-.onboard-header {
+.onboard-hero {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--pine-night);
+  color: var(--linen);
+  border: 2px solid rgba(217, 155, 38, 0.72);
+  box-shadow: var(--shadow-md);
+  flex-shrink: 0;
+}
+
+.onboard-hero-img {
+  width: 100%;
+  aspect-ratio: 16 / 7;
+  object-fit: cover;
+  object-position: center 34%;
+  display: block;
+}
+
+.onboard-hero-copy {
+  padding: 14px 16px 16px;
   display: flex;
   flex-direction: column;
   gap: 6px;
 }
 
+.onboard-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
 .onboard-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 1.75rem;
+  font-size: 1.45rem;
   font-weight: 700;
   line-height: 1.15;
   letter-spacing: -0.015em;
   text-wrap: balance;
-  color: var(--pine-night);
+  color: var(--linen);
 }
 
 .onboard-sub {
   margin: 0;
-  color: var(--ink-muted);
-  font-size: 0.95rem;
+  color: rgba(250, 245, 234, 0.86);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.tile-leading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.tile-emblem {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--linen-warm);
+  border: 1.5px solid var(--linen-edge);
+  color: var(--cranberry);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.whimsical-tile[aria-pressed="true"] .tile-emblem {
+  background: var(--pine-deep);
+  border-color: var(--gold);
+  color: var(--gold);
 }
 
 .onboard-section {

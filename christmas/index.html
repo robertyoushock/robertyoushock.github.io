@@ -21,7 +21,7 @@
   <meta name="twitter:title" content="Alex &amp; Rob's First Christmas Together" />
   <meta name="twitter:description" content="Unlock the Golden Gates to explore our snowy Denver Christmas village—markets, pop-up bars, holiday films, and cozy quests with Evee." />
   <meta name="twitter:image" content="https://www.robertyoushock.com/christmas/assets/img/family-portrait.jpg" />
-  <link rel="stylesheet" href="styles.css?v=14" />
+  <link rel="stylesheet" href="styles.css?v=15" />
 </head>
 <body>
   <main class="app-shell" id="app">
@@ -70,36 +70,76 @@
       </div>
     </section>
 
-    <!-- SCREEN 2: STARTER CREDIT ONBOARDING -->
+    <!-- SCREEN 2: WHIMSICAL STARTER CREDIT ONBOARDING -->
     <section class="screen onboard-screen" id="screen-onboard" hidden aria-labelledby="onboard-heading">
-      <header class="onboard-header">
-        <h1 class="onboard-title" id="onboard-heading">Welcome to the Village</h1>
-        <p class="onboard-sub">
-          Claim your starter Christmas Stars for everything you two have already done this season.
-        </p>
+      <header class="onboard-hero">
+        <img
+          src="assets/img/family-portrait.jpg"
+          alt="Robert, Alex, and Evee in the snowy village"
+          class="onboard-hero-img"
+        />
+        <div class="onboard-hero-copy">
+          <div class="onboard-title-row">
+            <h1 class="onboard-title" id="onboard-heading">Welcome to the Village</h1>
+            <span class="star-pill tabular" id="onboard-live-tally">0 Stars</span>
+          </div>
+          <p class="onboard-sub">
+            The Golden Gates are open! Tally the cozy magic you two have already made before strolling into town.
+          </p>
+        </div>
       </header>
 
       <div class="onboard-section">
-        <h2 class="section-heading">Traditions &amp; Dates</h2>
-        <button type="button" class="check-tile" id="onboard-tree" aria-pressed="false">
-          <span class="check-tile-text">
-            <span class="check-tile-title">Started decorating the Christmas tree</span>
-            <span class="check-tile-meta">Remaining ornaments stay on your quest list</span>
+        <h2 class="section-heading">Our Season So Far</h2>
+        <button type="button" class="check-tile whimsical-tile" id="onboard-tree" aria-pressed="false">
+          <span class="tile-leading">
+            <span class="tile-emblem" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2 6 11h4l-3 6h10l-3-6h4L12 2Z"/><path d="M12 17v5"/>
+              </svg>
+            </span>
+            <span class="check-tile-text">
+              <span class="check-tile-title">Started decorating the Christmas tree</span>
+              <span class="check-tile-meta">Remaining ornaments stay on your parlor list</span>
+            </span>
           </span>
           <span class="star-pill tabular">+3 Stars</span>
         </button>
 
-        <button type="button" class="check-tile" id="onboard-roses" aria-pressed="false">
-          <span class="check-tile-text">
-            <span class="check-tile-title">First-date spot: Run for the Roses</span>
-            <span class="check-tile-meta">Golden Gates opener bonus</span>
+        <button type="button" class="check-tile whimsical-tile" id="onboard-roses" aria-pressed="false">
+          <span class="tile-leading">
+            <span class="tile-emblem" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8 22h8"/><path d="M12 11v11"/><path d="m19 3-7 8-7-8Z"/>
+              </svg>
+            </span>
+            <span class="check-tile-text">
+              <span class="check-tile-title">First-date toast: Run for the Roses</span>
+              <span class="check-tile-meta">Golden Gates opener memory</span>
+            </span>
           </span>
           <span class="star-pill tabular">+2 Stars</span>
+        </button>
+
+        <button type="button" class="check-tile whimsical-tile" id="onboard-evee" aria-pressed="false">
+          <span class="tile-leading">
+            <span class="tile-emblem" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="7" cy="8" r="2"/><circle cx="17" cy="8" r="2"/><circle cx="4.5" cy="13" r="1.8"/><circle cx="19.5" cy="13" r="1.8"/><path d="M12 12c-3 0-5 2.5-5 5 0 1.7 1.5 3 5 3s5-1.3 5-3c0-2.5-2-5-5-5Z"/>
+              </svg>
+            </span>
+            <span class="check-tile-text">
+              <span class="check-tile-title">Evee's holiday bandana is ready</span>
+              <span class="check-tile-meta">Winter strolls &amp; puppuccino companion</span>
+            </span>
+          </span>
+          <span class="star-pill tabular">+1 Star</span>
         </button>
       </div>
 
       <div class="onboard-section">
-        <h2 class="section-heading">Christmas Movies Already Watched (+1 Star each)</h2>
+        <h2 class="section-heading">The Velvet Reel Watchlist (+1 Star each)</h2>
+        <div class="dock-pills" id="onboard-service-tabs"></div>
         <div class="chip-grid" id="onboard-movies-grid"></div>
         <div class="inline-add-row">
           <input
@@ -114,7 +154,10 @@
 
       <div class="onboard-footer">
         <button type="button" class="btn-primary" id="onboard-finish-btn">
-          <span id="onboard-finish-label">Enter Village (+0 Stars)</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
+          </svg>
+          <span id="onboard-finish-label">Step Into the Village (+0 Stars)</span>
         </button>
       </div>
     </section>
@@ -304,7 +347,7 @@
     </aside>
   </main>
 
-  <script src="data.js?v=14"></script>
-  <script src="app.js?v=14"></script>
+  <script src="data.js?v=15"></script>
+  <script src="app.js?v=15"></script>
 </body>
 </html>
