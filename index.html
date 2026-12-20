@@ -164,33 +164,32 @@ a:focus-visible,button:focus-visible,.bolt:focus-visible{outline:2px solid var(-
 /* ───────── fixed chrome ───────── */
 .bar{position:fixed;left:0;right:0;top:0;height:3px;z-index:70;background:var(--grad);transform:scaleX(0);transform-origin:0 50%;pointer-events:none;display:none}
 .navw{position:fixed;left:0;right:0;top:48px;z-index:50;display:flex;justify-content:center;pointer-events:none}
-.nav{position:relative;pointer-events:auto;height:56px;padding:0 6px;display:flex;align-items:center;gap:4px;max-width:calc(100vw - 24px);
-  border-radius:var(--r-pill);background:var(--nav-bg);border:1px solid var(--nav-border);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+.nav{position:relative;pointer-events:auto;height:56px;padding:0 6px 0 8px;display:flex;align-items:center;gap:6px;max-width:calc(100vw - 20px);
+  border-radius:var(--r-md);background:var(--nav-bg);border:1px solid var(--nav-border);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
   font-size:15px;font-weight:500;color:var(--on-brand);box-shadow:var(--shadow-md);
   transition:background-color .4s ease,border-color .4s ease,box-shadow .4s ease,color .3s ease,transform .5s var(--eo)}
-.nav-links{position:relative;display:flex;align-items:center;gap:2px;min-width:0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.nav-links::-webkit-scrollbar{display:none}
-.nav a{position:relative;z-index:1;display:inline-flex;align-items:center;min-height:44px;padding:0 15px;border-radius:var(--r-pill);white-space:nowrap;flex:none;color:var(--on-brand);transition:opacity .25s ease}
-.nav a.on{background:var(--nav-hl)}
-.nav.live a.on{background:none}
-.nav .hl{position:absolute;left:0;top:0;height:44px;width:var(--w,0px);border-radius:var(--r-pill);background:var(--nav-hl);transform:translate3d(var(--x,0px),0,0);transition:transform .5s var(--eo),width .5s var(--eo);pointer-events:none}
-.nav i{flex:none;width:1px;height:20px;background:rgba(255,255,255,.32);margin:0 6px}
+.nav .brand{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 12px 0 10px;border-radius:var(--r-sm);font-family:'Outfit',sans-serif;font-weight:700;font-size:15px;letter-spacing:-.02em;color:var(--on-brand);white-space:nowrap;flex:none;margin-right:4px;transition:opacity .25s ease}
+.nav-links{position:relative;display:flex;align-items:center;gap:2px;min-width:0}
+.nav-links a{position:relative;z-index:1;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:var(--r-sm);white-space:nowrap;flex:none;color:var(--on-brand);transition:opacity .25s ease,color .25s ease}
+.nav-links a span{font-family:var(--mono);font-size:12px;font-weight:600;opacity:.68;font-variant-numeric:tabular-nums}
+.nav-links a.on{background:var(--nav-hl)}
+.nav.live .nav-links a.on{background:none}
+.nav .hl{position:absolute;left:0;top:0;height:44px;width:var(--w,0px);border-radius:var(--r-sm);background:var(--nav-hl);transform:translate3d(var(--x,0px),0,0);transition:transform .5s var(--eo),width .5s var(--eo);pointer-events:none}
 .nav :focus-visible{outline-color:var(--gold)}
-.stuck .nav{background:var(--nav-stuck-bg);border-color:var(--nav-stuck-border);color:var(--cream);box-shadow:var(--shadow-md);transform:scale(.95)}
-.stuck .nav a{color:var(--cream)}
+.stuck .nav{background:var(--nav-stuck-bg);border-color:var(--nav-stuck-border);color:var(--cream);box-shadow:var(--shadow-md);transform:scale(.96)}
+.stuck .nav .brand,.stuck .nav-links a{color:var(--cream)}
 .stuck .nav .hl{background:var(--nav-stuck-hl)}
-.stuck .nav a.on{background:var(--nav-stuck-hl)}
-.stuck .nav.live a.on{background:none}
-.stuck .nav i{background:var(--line-strong)}
+.stuck .nav-links a.on{background:var(--nav-stuck-hl)}
+.stuck .nav.live .nav-links a.on{background:none}
 .stuck .nav :focus-visible{outline-color:var(--accent-text)}
-@media (hover:hover){.nav a:hover{opacity:.76}}
+@media (hover:hover){.nav a:hover{opacity:.78}}
 
 ::view-transition-old(root),
 ::view-transition-new(root){animation:none;mix-blend-mode:normal}
 ::view-transition-new(root){z-index:2}
 ::view-transition-old(root){z-index:1}
 
-.theme-toggle{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:var(--r-pill);background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);color:var(--on-brand);cursor:pointer;flex:none;margin-left:4px;transition:background-color .25s ease,border-color .25s ease,transform .3s var(--eo),color .25s ease;-webkit-tap-highlight-color:transparent}
+.theme-toggle{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:var(--r-sm);background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);color:var(--on-brand);cursor:pointer;flex:none;margin-left:2px;transition:background-color .25s ease,border-color .25s ease,transform .3s var(--eo),color .25s ease;-webkit-tap-highlight-color:transparent}
 .theme-toggle:hover{background:rgba(255,255,255,.24);transform:scale(1.06)}
 .theme-toggle:active{transform:scale(.92)}
 .stuck .theme-toggle{color:var(--cream);background:var(--surface-tint);border-color:var(--line)}
@@ -213,7 +212,6 @@ a:focus-visible,button:focus-visible,.bolt:focus-visible{outline:2px solid var(-
 .hero::after{z-index:5;opacity:.22}
 .hero :focus-visible,.cta :focus-visible{outline-color:var(--gold)}
 .shade{position:absolute;inset:0;z-index:7;background:var(--ink);opacity:0;pointer-events:none}
-.mark{position:absolute;left:36px;top:34px;z-index:6;width:54px;height:54px;color:var(--on-brand)}
 .hero-tr{position:absolute;right:38px;top:48px;z-index:6;font-size:15px;font-weight:500;color:var(--on-brand);display:flex;align-items:center;gap:9px}
 .hero-tr b{width:9px;height:9px;border-radius:var(--r-pill);background:var(--live-hero);border:2px solid rgba(255,255,255,.4)}
 .js .hero-tr b{animation:pulse 2.6s ease-in-out infinite}
@@ -502,16 +500,16 @@ footer ul a::after{content:"";position:absolute;left:0;right:0;bottom:8px;height
 @media (max-width:599px){
   :root{--fp:10px;--name:clamp(52px,min(20.5vw,22vh),120px)}
   .hero{border-radius:var(--r-md);min-height:480px}
-  .mark{left:20px;top:18px;width:42px;height:42px}
-  .hero-tr{right:20px;top:28px;font-size:14px}
+  .hero-tr{right:20px;top:24px;font-size:14px}
   .hero-bl{display:none}
-  .navw{top:76px}
-  .nav{height:52px;padding:0 4px 0 6px;font-size:14px;gap:4px}
-  .nav-links{flex:1 1 auto}
-  .nav a{padding:0 10px}
+  .navw{top:62px}
+  .nav{height:52px;padding:0 4px 0 6px;font-size:14px;gap:2px}
+  .nav .brand{padding:0 9px 0 6px;font-size:14px}
+  .nav-links{gap:0}
+  .nav-links a{padding:0 8px;gap:4px}
+  .nav-links a span{display:none}
   .nav .hl{top:0}
-  .nav i,.nav a.x{display:none}
-  .theme-toggle{margin-left:0;width:44px;height:44px}
+  .theme-toggle{margin-left:2px;width:44px;height:44px}
   .bolt{width:1.3em;margin-left:-.58em;top:calc(50% - .86em)}
   .hero-foot{bottom:28px;font-size:14px;padding:0 16px}
   .nums{grid-template-columns:1fr;gap:12px}
@@ -546,10 +544,11 @@ footer ul a::after{content:"";position:absolute;left:0;right:0;bottom:8px;height
 <div class="bar" aria-hidden="true"></div>
 
 <div class="navw">
-  <nav class="nav" aria-label="Sections">
+  <nav class="nav" aria-label="Primary">
+    <a class="brand" href="#top" aria-label="Robert Youshock home">RY</a>
     <div class="nav-links">
       <span class="hl" aria-hidden="true"></span>
-      <a class="on" href="#journey" aria-current="location">journey</a><a href="#projects">projects</a><a href="#playground">playground</a><a href="#toolkit">toolkit</a><a href="#contact">contact</a><i></i><a class="x" href="https://drive.google.com/file/d/1pe5GCmHrd4w9osHMgBbQyYB7ftix2-LO/view" target="_blank" rel="noopener" title="Open official resume in new tab">resume ↗</a>
+      <a class="on" href="#top" aria-current="location"><span>1</span>Home</a><a href="#journey"><span>2</span>About</a><a href="#projects"><span>3</span>Work</a><a href="#contact"><span>4</span>Contact</a>
     </div>
     <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="false" title="Toggle theme"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
   </nav>
@@ -559,9 +558,6 @@ footer ul a::after{content:"";position:absolute;left:0;right:0;bottom:8px;height
 <div class="frame" id="top">
   <header class="hero">
     <div class="shade" aria-hidden="true"></div>
-    <svg class="mark" viewBox="0 0 54 54" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="ry">
-      <path d="M8 14v22"/><path d="M8 24c0-7 6-11 13-10 4 .6 6 3 8 7l6 13"/><path d="M46 14 32 47"/>
-    </svg>
     <div class="hero-tr"><b></b>open to new roles</div>
 
     <div class="stage">
@@ -825,10 +821,7 @@ footer ul a::after{content:"";position:absolute;left:0;right:0;bottom:8px;height
 
 <footer>
   <div>
-    <div class="big">
-      <svg viewBox="0 0 54 54" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 14v22"/><path d="M8 24c0-7 6-11 13-10 4 .6 6 3 8 7l6 13"/><path d="M46 14 32 47"/></svg>
-      Robert Youshock
-    </div>
+    <div class="big">Robert Youshock</div>
     <p class="sub">creative technologist. technical design, design systems, ai workflows.</p>
   </div>
   <div><p class="lbl">explore</p><ul><li><a href="#journey">journey</a></li><li><a href="#projects">projects</a></li><li><a href="#playground">playground</a></li><li><a href="#toolkit">toolkit</a></li></ul></div>
@@ -853,8 +846,8 @@ var FINE=mq('(hover:hover) and (pointer:fine)');
 var frame=$('.frame'), hero=$('.hero'), shade=$('.shade'), nameEl=$('.name'), bolt=$('.bolt'), boltIn=$('.bolt-in'), boltTilt=$('.bolt-tilt');
 var navw=$('.navw'), nav=$('.nav'), hl=$('.nav .hl'), bar=$('.bar');
 var sections=$$('section[id]');
-var navMap={journey:'journey',projects:'projects',pipelines:'projects',playground:'playground',toolkit:'toolkit',contact:'contact'};
-var navLinks={}; $$('.nav a:not(.x)').forEach(function(a){navLinks[a.getAttribute('href').slice(1)]=a});
+var navMap={_top:'top',top:'top',journey:'journey',projects:'projects',pipelines:'projects',playground:'projects',toolkit:'journey',contact:'contact'};
+var navLinks={}; $$('.nav-links a').forEach(function(a){navLinks[a.getAttribute('href').slice(1)]=a});
 
 /* ── in-page anchors: smooth scroll ── */
 d.addEventListener('click',function(e){
@@ -883,7 +876,7 @@ function measure(){
 }
 var active=null;
 function setHl(force){
-  var a=navLinks[navMap[active]||'journey']; if(!a||!hl) return;
+  var a=navLinks[navMap[active]||'top']; if(!a||!hl) return;
   hl.style.setProperty('--x',a.offsetLeft+'px'); hl.style.setProperty('--w',a.offsetWidth+'px');
   var box=nav.querySelector('.nav-links')||nav;
   if(force!==true&&box.scrollWidth>box.clientWidth+2){
@@ -892,7 +885,7 @@ function setHl(force){
 }
 function setActive(id){
   if(id===active) return; active=id;
-  var key=navMap[id]||'journey';
+  var key=navMap[id]||'top';
   Object.keys(navLinks).forEach(function(k){
     var isOn = k===key;
     navLinks[k].classList.toggle('on',isOn);
