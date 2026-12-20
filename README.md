@@ -1,31 +1,32 @@
 <p align="center">
-  <img src="assets/og.png" alt="Robert Youshock · Creative Technologist portfolio overview" width="100%">
+  <img src="assets/og.png" alt="Robert Youshock · Creative Technologist portfolio hero in Cobalt Nocturne" width="100%">
 </p>
 
 # robertyoushock.com
 
 **Creative Technologist: Technical design · Design systems · Generative AI workflows.**
 
-The personal portfolio and design system of Robert Youshock, Emerging Technologies Designer at TEGNA (Denver, CO). Rooted in broadcast motion design, computational data visualization, and maps, turning live newsroom deadlines and production bottlenecks into shipped automation tools, vendor beta pilots, and high-performance web applications.
+The personal portfolio and design system of Robert Youshock, Emerging Technologies Designer at TEGNA (Denver, CO). Rooted in broadcast motion design, computational data visualization, and maps, turning live newsroom deadlines and production bottlenecks into shipped automation tools, vendor beta pilots, and zero-cost web applications.
 
-`Vanilla HTML · CSS · JS` · `Zero runtime dependencies` · `Zero framework bundle` · `WCAG AA compliant` · `GitHub Pages + Edge CDN` · `Light & Dark theme with circular bloom`
+`Vanilla HTML · CSS · JS` · `Zero runtime dependencies` · `Zero framework bundle` · `WCAG AAA contrast` · `20/20 Impeccable audit` · `Cobalt Nocturne Dark & Light`
 
 **[Explore the live site →](https://www.robertyoushock.com/)** · **[Read notes for AI agents →](https://www.robertyoushock.com/agents/)** · **[Design System Spec →](DESIGN.md)**
 
 ---
 
-## The Broadcast Control Room
+## The Broadcast Control Room — Election Night Edition
 
 <p align="center">
   <img src="assets/work/tegna-elections-24/cover.webp" alt="TEGNA 2024 Election broadcast graphics package" width="100%">
 </p>
 
-A portfolio built around the metaphor of a live television control room: deep cathode ink surfaces, warm sunset test-pattern gradients, and precision tactile interaction.
+A portfolio built around the precision of a live television control room: deep midnight-navy surfaces, authoritative broadcast cobalt anchors, warm Election Gold signals, and tactile interaction.
 
-- **Tactile timeline scrubbing.** Moving the cursor horizontally across any desktop project row directly scrubs through that broadcast animation's stills in real time, accompanied by a glowing 2px amber/orange progress bar (`.pv-bar`) and live SMPTE timecode HUD with scrub affordance (`.pv-hud`). Active scrubbing pauses auto-play; resting for 1.2s resumes smooth cycling from the playhead.
-- **Touch-aware kinetic reels.** Mobile visitors receive scroll-driven frame cycling via `IntersectionObserver`, bringing television motion to touch viewports without requiring mouse hover.
-- **Broadcast graphics at scale.** As a Motion Designer at TEGNA (2022 to 2025), Robert served as shift lead and final quality check for daily graphics deployed across 64 television stations, and led template design and animation for the nationwide 2024 Election package.
-- **Editorial narrative case studies.** Every project breaks down into a clear **Production Brief** (the constraints, timeline, and delivery requirements) and **On-Air Delivery** (the technical template architecture, Chyron Prime integration, and station toolkits).
+- **Condensed numbered navigation.** A compact floating bar (`RY · 1 Home · 2 About · 3 Work · 4 Contact`) with a sliding active highlight, pinned `44×44px` theme toggle, and zero horizontal scrolling on mobile (`390×844`).
+- **Live availability indicator.** Pulsing green status dot (`#22C55E` on hero/dark, `#15803D` on light) signaling openness to new roles.
+- **Tactile timeline scrubbing.** Moving the cursor horizontally across any desktop project row directly scrubs through that animation's stills in real time, accompanied by a gold-to-blue progress bar (`.pv-bar`) and live tabular SMPTE timecode HUD (`.pv-hud`). Active scrubbing pauses auto-play; resting for 1.2s resumes smooth cycling.
+- **Touch-aware kinetic reels.** Mobile visitors receive scroll-driven frame cycling via `IntersectionObserver`, bringing broadcast motion to touch viewports without requiring hover.
+- **Broadcast graphics at scale.** As a Motion Designer at TEGNA (2022–2025), Robert served as shift lead and final quality check for daily graphics deployed across 64 television stations, and led template design and animation for the nationwide 2024 Election package.
 
 ---
 
@@ -37,10 +38,10 @@ A portfolio built around the metaphor of a live television control room: deep ca
 
 Behind the broadcast graphics sits years of workflow automation, tooling, and pipeline engineering:
 
-- **ExtendScript & JSX automation.** Custom After Effects and Photoshop scripts built to turn hours of repetitive breaking news mapping into single-click automated renders.
-- **Gen-AI virtual-set pipeline.** An internal pilot turning generative AI image generation into multi-angle, 3D-perspective broadcast newsroom backdrops under strict visual continuity constraints.
-- **15-station beta pilot.** Run directly with a software vendor's product engineering team to stress-test, benchmark, and deploy automated newsroom mapping tools across 15 pilot markets under real deadline pressure.
-- **Enterprise confidentiality.** Internal TEGNA automation systems are documented with explicit capability badges (`internal · TEGNA`) and transparent scope notes, keeping proprietary architecture protected while demonstrating system depth.
+- **ExtendScript & JSX automation.** Custom After Effects, Photoshop, and Premiere scripts built to turn hours of repetitive production tasks into automated renders.
+- **Gen-AI virtual-set pipeline.** An internal pilot turning generative AI imagery (Firefly & Imagen) into broadcast-ready virtual sets handed off to the 3D design team.
+- **15-station beta pilot.** Run directly with Chyron's product engineering team to evaluate and roll out automated newsroom mapping tools across 15 pilot markets.
+- **Enterprise confidentiality.** Internal TEGNA systems are documented with capability badges (`internal · TEGNA`) and transparent scope notes, keeping proprietary architecture protected while showing system depth.
 
 ---
 
@@ -50,53 +51,58 @@ Behind the broadcast graphics sits years of workflow automation, tooling, and pi
   <img src="assets/side/cairn.webp" alt="Cairn: plain-English US map boundary finder and extractor" width="100%">
 </p>
 
-When not building broadcast graphics and automation pipelines, Robert designs and ships zero-cost, serverless web tools:
-
-- **[Cairn](https://www.robertyoushock.com/cairn/)** · `Vanilla JS` · `MapLibre` · `Census & ArcGIS APIs` · `$0/month`  
-  A free web tool for finding US map boundaries in plain English ("texas state house", "flood zones"), verifying them on an interactive map, and exporting clean KML, KMZ, GPX, or GeoJSON files for Google Earth, GPS watches, and GIS software.  
-  *[Code on GitHub →](https://github.com/robertyoushock/Cairn)*
+Outside broadcast graphics and automation pipelines, Robert designs and ships zero-cost web tools:
 
 - **[Our Places](https://eats.robertyoushock.com/?demo)** · `Cloudflare Pages + D1` · `Vanilla JS` · `SQLite` · `$0/month`  
-  A fast, collaborative place ranking and spatial shortlist web app built for real-world trip planning with zero database subscription costs.  
+  A phone-first collaborative place ranking and spatial shortlist app with offline mode and Wrapped-style story cards.  
   *[Code on GitHub →](https://github.com/robertyoushock/our-places-showcase)*
+
+- **[Cairn](https://www.robertyoushock.com/cairn/)** · `Vanilla JS` · `MapLibre` · `Census & ArcGIS APIs` · `$0/month`  
+  Find US map boundaries in plain English, check them on the map, and export clean files for Google Earth, GPS watches, or GIS software.  
+  *[Code on GitHub →](https://github.com/robertyoushock/Cairn)*
+
+- **[The Diet Coke Index](https://www.robertyoushock.com/fridgecig/)** · `Vanilla JS` · `Web App` · `$0/month`  
+  A Bloomberg Terminal for Diet Coke — one tap, directions loaded, zero ads.  
+  *[Code on GitHub →](https://github.com/robertyoushock/fridgecig)*
 
 ---
 
-## The Design System
+## The Design System — Cobalt Nocturne & Cobalt Daylight
 
 <p align="center">
-  <img src="assets/side/our-places.webp" alt="Our Places interface design screenshot" width="100%">
+  <img src="assets/readme-dark.webp" alt="TEGNA Election 2024 case study in Cobalt Nocturne dark mode" width="49%">
+  <img src="assets/readme-light.webp" alt="TEGNA Election 2024 case study in Cobalt Daylight light mode" width="49%">
 </p>
 
-The entire site is built on an authored, machine-readable design system documented in [`DESIGN.md`](DESIGN.md) and [`.impeccable/design.json`](.impeccable/design.json):
+The entire site runs on an authored, token-synced design system documented in [`DESIGN.md`](DESIGN.md) and verified **20/20** with `/impeccable audit` (`0` static and `0` live rendered detector findings across dark, light, mobile, and subpage viewports).
 
-- **The Warm Spectrum.** The brand color palette flows through a four-stop broadcast sunset sequence:
-  - `Warm Amber` (`#F6A23C`) → `Sunset Orange` (`#E8481C`) → `Kinetic Pink` (`#F0668C`) → `Spectrum Violet` (`#B05BC8`).
-- **Circular bloom view transitions.** Switching between dark broadcast ink (`#1F1D1D`) and warm daylight paper (`#FAF7F4`) triggers a circular clipping mask (`clip-path: circle(...)`) radiating smoothly outward from the theme toggle button.
-- **Architectural typography.** Monumental `Bricolage Grotesque` display titles with tight line-height (`0.92`) and negative tracking (`-0.04em`) paired with `Manrope` for effortless reading comfort.
-- **Rigorous accessibility.** Built to WCAG AA standards with ≥ 4.5:1 text contrast in both light and dark modes, clear focus rings (`outline: 2px solid var(--amber)`), skip links, and full `prefers-reduced-motion` compliance.
+- **Dark Mode — Cobalt Nocturne:** Deep midnight-navy canvas (`#0B0F1A`), elevated slate-navy surfaces (`#131A2B`), crisp cool-white ink (`#EEF2FF`, `17.11:1`), Broadcast Cobalt anchors (`#1B3B8C`, `10.24:1` with white text), and Election Gold accents (`#FBBF24`, `11.46:1` on canvas).
+- **Light Mode — Cobalt Daylight:** Cool archival paper (`#F2F5FC`), crisp white cards (`#FFFFFF`), deep navy ink (`#0D1321`, `16.99:1`), slate-navy muted metadata (`#45516B`, `7.28:1`), burnished amber text accent (`#92400E`, `6.50:1+`), and the same `#1B3B8C` cobalt hero and CTA anchors.
+- **Circular bloom view transitions.** Toggling `data-theme` blooms radially from `#theme-toggle` via `document.startViewTransition` while honoring `prefers-reduced-motion: reduce`.
+- **Architectural typography.** `Bricolage Grotesque` / `Outfit` display headers, `Hanken Grotesk` italic labels, `Manrope` body copy (`1.6` leading, `62–65ch` measure), and tabular `ui-monospace` telemetry (`>= 12px`).
+- **Accessible by default.** Semantic landmarks, solid high-contrast hover states (zero gradient text), `outline: 2px solid var(--accent-text)` focus rings, `aria-pressed` theme toggle, `aria-current="location"` active nav, and `44×44px` touch targets.
 
 ---
 
 ## Built for Both Humans and AI Agents
 
-- **`/agents/` page:** A dedicated, human-readable summary ([`robertyoushock.com/agents/`](https://www.robertyoushock.com/agents/)) written specifically for AI assistants (ChatGPT, Claude, Perplexity) clarifying verified skills, resume numbers, and distinguishing internal vs. public projects.
-- **`/llms.txt`:** Plain-text markdown manifest for language model crawlers, indexed directly in [`robots.txt`](robots.txt).
-- **Structured Schema.org Data:** Comprehensive JSON-LD metadata for `Person`, `CreativeWork`, and `SoftwareApplication` embedded on every page.
-- **Rich OpenGraph & Twitter Cards:** Full 1600×900 and 1200×630 metadata with descriptive alt text for instant link unfurling across Slack, Discord, Twitter/X, and LinkedIn.
+- **`/agents/` page:** A dedicated summary ([`robertyoushock.com/agents/`](https://www.robertyoushock.com/agents/)) clarifying verified skills, resume numbers, and internal vs. public projects.
+- **`/llms.txt`:** Plain-text markdown manifest for language model crawlers, indexed in [`robots.txt`](robots.txt).
+- **Structured Schema.org Data:** JSON-LD metadata for `Person`, `CreativeWork`, and `SoftwareApplication` on every page.
+- **Rich OpenGraph & Twitter Cards:** Updated `1200×630` Cobalt Nocturne `assets/og.png` preview with descriptive alt text.
 
 ---
 
 ## Local Development & Build
 
-The codebase is entirely static with zero client-side dependencies. Subpages and metadata are built via a clean, dependency-free Python script.
+The codebase is entirely static with zero client-side dependencies. Subpages and metadata are built via a dependency-free Python script.
 
 ```bash
 # Clone the repository
 git clone https://github.com/robertyoushock/robertyoushock.github.io.git
 cd robertyoushock.github.io
 
-# Rebuild all 8 case studies, agents page, 404, sitemap, and _headers
+# Rebuild all 9 case studies, agents page, 404, sitemap, and _headers
 python3 _src/build.py
 
 # Preview locally with any static web server
