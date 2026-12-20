@@ -44,7 +44,7 @@ ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width
 ARROW_SM = ARROW.replace('<svg', '<svg width="14" height="14"')
 BACK = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>'
 PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>'
-THEME_BTN = '<button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle theme" title="Toggle theme"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>'
+THEME_BTN = '<button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle light or dark theme" aria-pressed="false" title="Toggle theme"><svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>'
 
 def page(title, desc, path, body, ld=None, image='/assets/og.png', image_w=1200, image_h=630, image_alt=None):
     ld_tag = f'\n<script type="application/ld+json">{json.dumps(ld)}</script>' if ld else ''
@@ -71,7 +71,7 @@ def page(title, desc, path, body, ld=None, image='/assets/og.png', image_w=1200,
 <meta name="twitter:description" content="{esc(desc)}">
 <meta name="twitter:image" content="{SITE}{image}">
 <meta name="twitter:image:alt" content="{esc(alt_text)}">
-<meta name="theme-color" content="#1F1D1D">
+<meta name="theme-color" content="#0B0F1A">
 <meta name="author" content="{S['name']}">
 <link rel="alternate" type="text/markdown" href="/llms.txt" title="Plain-text summary for AI assistants">
 <link rel="me" href="{S['linkedin']}">
@@ -87,7 +87,7 @@ def page(title, desc, path, body, ld=None, image='/assets/og.png', image_w=1200,
   var theme = pref || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
   document.documentElement.setAttribute('data-theme', theme);
   var m = document.querySelector('meta[name="theme-color"]');
-  if (m) m.setAttribute('content', theme === 'light' ? '#FAF7F4' : '#1F1D1D');
+  if (m) m.setAttribute('content', theme === 'light' ? '#F2F5FC' : '#0B0F1A');
 }})();
 </script>
 </head>
@@ -101,8 +101,17 @@ def page(title, desc, path, body, ld=None, image='/assets/og.png', image_w=1200,
   function setTheme(t, save) {{
     root.setAttribute('data-theme', t);
     var m = document.querySelector('meta[name="theme-color"]');
-    if (m) m.setAttribute('content', t === 'light' ? '#FAF7F4' : '#1F1D1D');
+    if (m) m.setAttribute('content', t === 'light' ? '#F2F5FC' : '#0B0F1A');
+    if (btn) {{
+      btn.setAttribute('aria-pressed', t === 'light' ? 'true' : 'false');
+      btn.setAttribute('aria-label', t === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
+    }}
     if (save) {{ try {{ localStorage.setItem('theme-preference', t); }} catch(e){{}} }}
+  }}
+  if (btn) {{
+    var initT = root.getAttribute('data-theme') || 'dark';
+    btn.setAttribute('aria-pressed', initT === 'light' ? 'true' : 'false');
+    btn.setAttribute('aria-label', initT === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
   }}
   var themeBusy = false;
   if (btn) {{
@@ -294,7 +303,7 @@ def proj_page(p, i):
 
     if is_side:
         hero_alt = esc(p.get("heroAlt") or f"{p['title']} app interface")
-        gallery_html = ''.join([f'<img class="wide free" src="/assets/side/{n}.webp" alt="{esc(p["title"])} interface screen {k + 1}" loading="lazy">' for k, n in enumerate(p.get('gallery', []))])
+        gallery_html = ''.join([f'<img class="wide free" src="/assets/side/{n}.webp" alt="{esc(p["title"])} interface screen {k + 1}" width="1600" height="889" loading="lazy" decoding="async">' for k, n in enumerate(p.get('gallery', []))])
         hero_html = f'<div class="player"><img src="/assets/side/{p["hero"]}.webp" alt="{hero_alt}" width="{p.get("heroW", 1600)}" height="{p.get("heroH", 900)}"></div>'
         links_html = f'<a class="pill fill" href="{p["demo"]}" target="_blank" rel="noopener">{esc(p["demoLabel"])}</a><a class="pill" href="{p["repo"]}" target="_blank" rel="noopener">{esc(p["repoLabel"])}</a>'
         ld_data = {
@@ -315,7 +324,7 @@ def proj_page(p, i):
     else:
         imgs_list = imgs(p['slug'])
         gallery_html = ''.join([
-            f'<img class="{"wide" if (k == 0 and len(imgs_list) % 2 == 1) else ""}" src="/assets/work/{p["slug"]}/{n}.webp" alt="{esc(p["title"])} broadcast graphic still {k + 1}" loading="lazy" width="1600" height="900">'
+            f'<img class="{"wide" if (k == 0 and len(imgs_list) % 2 == 1) else ""}" src="/assets/work/{p["slug"]}/{n}.webp" alt="{esc(p["title"])} broadcast graphic still {k + 1}" loading="lazy" decoding="async" width="1600" height="900">'
             for k, n in enumerate(imgs_list)
         ])
         hero_alt = esc(f"{p['title']} broadcast motion design cover")
@@ -354,8 +363,8 @@ def proj_page(p, i):
   </dl>
   {hero_html}
   <div class="ps">
-    <div class="t-coral"><span class="ps-eyebrow">{"Production Brief" if not is_side else "Problem Scope"}</span><h2>{"the brief &amp; constraints" if not is_side else "the core problem"}</h2><p>{esc(p['problem'])}</p></div>
-    <div class="t-deep"><span class="ps-eyebrow">{"On-Air Delivery" if not is_side else "Shipped Product"}</span><h2>{"the broadcast system" if not is_side else "the architecture"}</h2><p>{esc(p['solution'])}</p></div>
+    <div class="t-coral"><h2>{"the brief &amp; constraints" if not is_side else "the core problem"}</h2><p>{esc(p['problem'])}</p></div>
+    <div class="t-deep"><h2>{"the broadcast system" if not is_side else "the architecture"}</h2><p>{esc(p['solution'])}</p></div>
   </div>
   <div class="gallery">{gallery_html}</div>
   <p class="btns">{links_html}</p>
