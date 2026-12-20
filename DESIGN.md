@@ -35,6 +35,8 @@ colors:
   scrollbar-dark: "#334166"
   scrollbar-light: "#94A3B8"
   rec-beacon: "#FF4D4D"
+  live-status: "#22C55E"
+  live-status-light: "#15803D"
 typography:
   display:
     fontFamily: "'Bricolage Grotesque', 'Outfit', sans-serif"

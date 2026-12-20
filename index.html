@@ -93,6 +93,9 @@
   --bolt-side-low:#1E3A8A;
   --bolt-shadow:#0B0F1A;
   --rec:#FF4D4D;
+  --live:#22C55E;
+  --live-hero:#22C55E;
+  --live-ring:rgba(34,197,94,.38);
   --scrollbar-thumb:#334166;
   --shadow-lg:0 28px 70px rgba(0,0,0,.5);
   --shadow-md:0 14px 40px rgba(0,0,0,.35);
@@ -140,6 +143,8 @@
   --nav-stuck-hl:rgba(13,19,33,.08);
   --marq-stroke:rgba(13,19,33,.28);
   --scrollbar-thumb:#94A3B8;
+  --live:#15803D;
+  --live-ring:rgba(21,128,61,.28);
   --shadow-lg:0 24px 60px rgba(13,19,33,.14);
   --shadow-md:0 14px 36px rgba(13,19,33,.10);
   --shadow-sm:0 4px 20px rgba(13,19,33,.05);
@@ -210,7 +215,7 @@ a:focus-visible,button:focus-visible,.bolt:focus-visible{outline:2px solid var(-
 .shade{position:absolute;inset:0;z-index:7;background:var(--ink);opacity:0;pointer-events:none}
 .mark{position:absolute;left:36px;top:34px;z-index:6;width:54px;height:54px;color:var(--on-brand)}
 .hero-tr{position:absolute;right:38px;top:48px;z-index:6;font-size:15px;font-weight:500;color:var(--on-brand);display:flex;align-items:center;gap:9px}
-.hero-tr b{width:8px;height:8px;border-radius:var(--r-pill);background:var(--gold);border:2px solid rgba(255,255,255,.35)}
+.hero-tr b{width:9px;height:9px;border-radius:var(--r-pill);background:var(--live-hero);border:2px solid rgba(255,255,255,.4)}
 .js .hero-tr b{animation:pulse 2.6s ease-in-out infinite}
 @keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.28);opacity:.78}}
 .stage{position:absolute;inset:0;font-size:var(--name);pointer-events:none}
@@ -300,8 +305,7 @@ h2 .sub{font-size:clamp(22px,3.1vw,48px);white-space:nowrap;margin-left:.18em;co
 .role{font-size:15px;font-weight:500;color:var(--mute);line-height:1.7}
 .role b{display:block;color:var(--cream);font-family:var(--ital);font-style:italic;font-weight:300;font-size:clamp(28px,2.6vw,40px);line-height:1.15;letter-spacing:-.02em;margin-bottom:14px}
 .open{margin-top:28px;padding:22px 24px;border-radius:var(--r-md);background:var(--surface-tint);border:1px solid var(--line);box-shadow:var(--shadow-sm);font-size:16px;line-height:1.55;color:var(--body-soft);display:flex;gap:14px;align-items:flex-start}
-.open::before{content:"";flex:none;width:10px;height:10px;border-radius:var(--r-pill);margin-top:7px;background:var(--gold-deep);border:2px solid rgba(251,191,36,.35)}
-[data-theme="light"] .open::before{background:var(--gold-text);border-color:rgba(146,64,14,.25)}
+.open::before{content:"";flex:none;width:10px;height:10px;border-radius:var(--r-pill);margin-top:7px;background:var(--live);border:2px solid var(--live-ring)}
 .js .open::before{animation:pulse 2.6s ease-in-out infinite}
 .nums{display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr;gap:16px;margin-top:clamp(40px,5vw,72px)}
 .num{border-radius:var(--r-lg);background:var(--surface-tint);border:1px solid var(--line);box-shadow:var(--shadow-sm);padding:30px 30px 32px;min-height:236px;display:flex;flex-direction:column;justify-content:space-between}
@@ -561,7 +565,7 @@ footer ul a::after{content:"";position:absolute;left:0;right:0;bottom:8px;height
     <div class="hero-tr"><b></b>open to new roles</div>
 
     <div class="stage">
-      <h1 class="name" aria-label="robert youshock"><span class="ln">robert</span><span class="ln">youshock</span></h1>
+      <h1 class="name" aria-label="Robert Youshock"><span class="ln">Robert</span><span class="ln">Youshock</span></h1>
 
       <div class="bolt" role="button" tabindex="0" aria-label="Zap lightning bolt"><div class="bolt-in"><div class="bolt-tilt">
       <svg viewBox="0 0 260 400" aria-hidden="true">
@@ -823,7 +827,7 @@ footer ul a::after{content:"";position:absolute;left:0;right:0;bottom:8px;height
   <div>
     <div class="big">
       <svg viewBox="0 0 54 54" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 14v22"/><path d="M8 24c0-7 6-11 13-10 4 .6 6 3 8 7l6 13"/><path d="M46 14 32 47"/></svg>
-      robert youshock
+      Robert Youshock
     </div>
     <p class="sub">creative technologist. technical design, design systems, ai workflows.</p>
   </div>
